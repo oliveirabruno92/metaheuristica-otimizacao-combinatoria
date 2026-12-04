@@ -224,3 +224,6 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# Resultados gerados pelos notebooks
+results/
