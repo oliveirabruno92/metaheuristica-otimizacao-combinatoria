@@ -1,0 +1,37 @@
+% Apresentação do trabalho computacional - CPS783
+% Compilar: latexmk -pdf main.tex   (ou enviar a pasta para o Overleaf)
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\sisetup{group-separator={.}, group-minimum-digits=4, output-decimal-marker={,}}
+\graphicspath{{figuras/}}
+
+\usetheme{metropolis}          % troque por \usetheme{Madrid} se o metropolis não estiver instalado
+\setbeamertemplate{frame numbering}[fraction]
+
+\title{Localização de Facilidades Capacitadas com Conflitos}
+\subtitle{GRASP e PSO}
+\author{Bruno Guimarães de Oliveira \and [Nome da dupla]}
+\institute{\footnotesize CPS783 -- Metaheurísticas em Otimização Combinatória \\ PESC/COPPE/UFRJ}
+\date{Dezembro de 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Roteiro}
+  \tableofcontents
+\end{frame}
+
+\input{secoes/problema}
+\input{secoes/pso}
+\input{secoes/grasp}
+
+\end{document}
