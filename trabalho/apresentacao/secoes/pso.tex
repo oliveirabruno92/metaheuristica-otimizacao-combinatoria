@@ -36,13 +36,18 @@
         \caption{Variação de inércia, auto-confiança e bando-confiança (2).}
     \end{subfigure}
 \end{figure}
+\end{frame}
+
+\begin{frame}{Escolha dos Parâmetros do PSO}
 Foram escolhidos os parâmetros para a execução dos testes:
 \begin{itemize}
+\item \textbf{população inicial} - 10
  \item \textbf{fator de inércia} - 3
  \item \textbf{auto-confiança} - 2
  \item \textbf{bando-confiança} - 2
 \end{itemize}
 
+Pool do Path-relinking com as \textbf{10 melhores soluções}.
 \end{frame}
 
 \begin{frame}{Execuções do PSO}
@@ -64,6 +69,29 @@ Foram escolhidos os parâmetros para a execução dos testes:
     \texttt{I\_800}  &  $1554625$ & $1554625$ & $0.0000\%$ & $1631384$ & $1573363.4$ & $18738.40$ & $809.5320$ \\
     \texttt{I\_900}  &  $1656911$ & $1656711$ & $0.0121\%$ & $1730927$ & $1665683.2$ & $8972.20$  & $912.5622$\\
     \texttt{I\_1000}  &  $1737006$ & $1736941$ & $0.0037\%$ & $1808871$ & $1757118.3$ & $20177.30$ & $1016.7694$ \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Path-relinking nas soluções do PSO}
+  \centering\small
+  \begin{tabular}{lrrr@{\hspace{2.5em}}lrrr}
+    \toprule
+    Instância & Best &  Best com path-relinking & Melhoramento(\%)\\
+    \midrule
+    \texttt{I\_50}  &   $68214$ & $68214$ & $0.00\%$ \\
+    \texttt{I\_100}  &  $188180$ & $185346$& $1.50\%$ \\
+    \texttt{I\_150}  &   $253182$ & $253182$& $0.00\%$ \\
+    \texttt{I\_200}  &   $364470$ & $359389$& $1.40\%$ \\
+    \texttt{I\_250}  &   $479898$ & não executado& $-$ \\
+    \texttt{I\_300}  &   $533491$ & não executado& $-$ \\
+    \texttt{I\_400}  &   $780735$ & não executado& $-$ \\
+    \texttt{I\_500}  &   $968773$ & não executado& $-$ \\
+    \texttt{I\_600}  &   $1152683$ & não executado& $-$ \\
+    \texttt{I\_700}  &   $1314691$ & não executado& $-$ \\
+    \texttt{I\_800}  &   $1554625$ & não executado& $-$ \\
+    \texttt{I\_900}  &   $1656711$ & não executado& $-$ \\
+    \texttt{I\_1000}  &   $1736941$ & não executado& $-$ \\
     \bottomrule
   \end{tabular}
 \end{frame}
