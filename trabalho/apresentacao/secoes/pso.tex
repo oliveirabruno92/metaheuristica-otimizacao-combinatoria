@@ -1,7 +1,94 @@
 \section{PSO}
 
-\begin{frame}{PSO}
-  % A preencher.
+\begin{frame}{Funcionamento do PSO}
+\begin{definition}
+ Velocidade é um array de três elementos, um cliente, uma facility que terá um ítem transportado a menos, denominada \textit{facility\_de}, e uma que terá um ítem transportado a mais denominada \textit{facility\_para}: \textit{[cliente, facility\_de, facility\_para]}
+\end{definition}
+
+\begin{definition}
+A variação de \textit{x}, ou deslocamento, é sempre a subtração de um ítem transportado entre \textit{facility\_de} e o cliente \textit{cliente} e a adição de um ítem transportado entre a \textit{facility\_para} e o cliente \textit{cliente}. Depois é verificado o estado das facilities, caso alguma não esteja transportando nada, seu estatus se torna fechada (0), caso esteja seu estado é aberta (1).
+\end{definition}
+\end{frame}
+
+\begin{frame}[fragile]{Funcionamento do PSO}
+
+A Velocidade inicial de cada partícula é aleatória.
+
+\begin{figure}[htbp]
+    \centering
+
+    % 1. MINIPAGE DO CÓDIGO (Esquerda)
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        % Ajustamos o linewidth para ocupar 100% da minipage atual
+        \begin{lstlisting}[
+            frame=single,
+            basicstyle=\ttfamily\tiny,
+            linewidth=\textwidth
+        ]
+1 - roda a roleta.
+se INERCIA:
+  velocidade = velocidade atual da particula
+se AUTO:
+  velocidade = velocidade da pbest
+se BANDO:
+  velocidade = velocidade da gbest
+
+2 - move a particula
+
+3 - se posicao e solucao inviavel:
+  reverte a posicao
+  gera nova velocidade aleatoriamente
+        \end{lstlisting}
+
+    \end{minipage}
+%     \hfill % Adiciona um espaço flexível no meio
+    % 2. MINIPAGE DA IMAGEM (Direita)
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=0.9\textwidth]{../figuras/roleta2.png} % Substitua pelo nome da sua imagem
+    \end{minipage}
+%     \begin{minipage}[c]{0.48\textwidth}
+%         \centering % Centraliza a imagem horizontalmente dentro da sua minipage
+%         \includegraphics[width=0.8\textwidth]{../figuras/roleta2.png}
+%         \caption{Legenda da imagem.}
+%         \label{fig:imagem-lado}
+%     \end{minipage}
+
+    % Opcional: Legenda geral combinando os dois elementos
+    %\vspace{0.3cm}
+    %\caption{Código e imagem apresentados em conjunto.}
+\end{figure}
+
+% \begin{figure}[htbp]
+%  \centering
+%
+% \begin{minipage}[b]{0.48\textwidth}
+%
+% \begin{lstlisting}[frame=single, basicstyle=\small]
+% 1 - roda a roleta.
+% se INERCIA:
+%   velocidade = velocidade atual da particula
+% se AUTO:
+%   velocidade = velocidade que levou a particula atual no
+%   seu melhor estado
+% se BANDO:
+%   velocidade = velocidade que levou a melhor particula do
+%   bando ao seu melhor estado
+%
+% 2 - move a particula
+%
+% 3 - se nova posicao da particula e uma solucao inviavel:
+%   reverte a posicao e gera nova velocidade aleatoriamente
+% \end{lstlisting}
+% \end{minipage}
+%
+% \begin{minipage}[b]{0.48\textwidth}
+%
+%         \includegraphics[width=0.9\textwidth]{../figuras/roleta2.png}
+%     \end{minipage}
+%
+% \end{figure}
 \end{frame}
 
 \begin{frame}{Escolha dos Parâmetros do PSO}
