@@ -1,5 +1,93 @@
 \section{GRASP}
 
-\begin{frame}{GRASP}
-  % A preencher.
+% ---------------------------------------------------------------- 1. algoritmo
+\begin{frame}{GRASP: o algoritmo}
+  \centering
+  \begin{tikzpicture}[
+      fase/.style={draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=3pt, thick,
+                   inner sep=5pt, font=\scriptsize, anchor=north,
+                   execute at begin node={\begin{minipage}[t][3.5cm][t]{2.8cm}\raggedright},
+                   execute at end node={\end{minipage}}},
+      seta/.style={-{Stealth[length=2.2mm]}, thick, mDarkTeal},
+      volta/.style={-{Stealth[length=2.2mm]}, thick, mLightBrown, rounded corners=4pt},
+      rot/.style={font=\scriptsize, text=mLightBrown!90!black}]
+    \node[fase] (c) at (0,0) {\textbf{\footnotesize 1. Construção}\\[3pt]
+      Abre uma facilidade por vez, sorteada entre as mais baratas por unidade atendida.\\[2pt]
+      Enche com clientes baratos e \textbf{sem conflito} com quem já está lá.};
+    \node[fase] (f) at (3.55,0) {\textbf{\footnotesize 2. Filtro}\\[3pt]
+      Ficou até 5\% acima da melhor construção?};
+    \node[fase] (b) at (7.1,0) {\textbf{\footnotesize 3. Busca local}\\[3pt]
+      Realoca clientes, abre e fecha facilidades enquanto o custo cair.};
+    \node[fase] (p) at (10.65,0) {\textbf{\footnotesize 4. Path-Relinking}\\[3pt]
+      Guarda as 10 melhores soluções (o \textbf{elite}).\\[2pt]
+      Anda da solução atual até uma delas (no máx.\ 10 passos) e fica com a melhor do caminho.};
+    \draw[seta] (c) -- (f);
+    \draw[seta] (f) -- (b);
+    \draw[seta] (b) -- (p);
+    \draw[volta] (f.south) -- ++(0,-0.3) -| node[rot, pos=0.25, below] {não passou: descarta} (c.south);
+    \draw[volta] (p.south) -- ++(0,-1.15) -| node[rot, pos=0.15, above] {repete até acabar o tempo} ([xshift=-6mm]c.south);
+  \end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- 2b. ajuste, versão com gráfico (para comparar)
+\begin{frame}{Melhorias}
+  \centering
+  \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{tentativas}
+
+  \vspace{0.2em}
+  \raggedright\footnotesize
+  \textbf{Não ajudaram} (testadas sozinhas): GRASP reativo, viés na RCL, perturbação de custos, \textit{hashing}, melhor melhoria.\\
+  \textbf{PR truncado} em 10 passos, para escalar às instâncias grandes.
+\end{frame}
+
+% ---------------------------------------------------------------- 3. resultados
+\begin{frame}{Resultados do GRASP}
+  \centering\scriptsize
+  \input{tabelas/grasp_consolidado}
+\end{frame}
+
+% ================================================================ reserva (perguntas)
+\appendix
+
+\begin{frame}[fragile]{Reserva: pseudocódigo e detalhes do GRASP}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \scriptsize
+\begin{verbatim}
+enquanto houver tempo (|J| s):
+  s <- construir(alpha = 0.05)
+  se custo(s) > 1.05 * melhor construção:
+      descarta s           # filtro
+  s <- GRASP/VNS(s)        # VND + shake
+  g <- sorteia guia do elite (10)
+  m <- PR bidirecional(s, g)
+  s <- melhor(s, VND(m))
+  atualiza elite e melhor solução
+\end{verbatim}
+      \vspace{-0.5em}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \textbf{Construção:} duas RCLs.
+      \begin{itemize}
+        \item Facilidade, recalculado a cada abertura:
+          \[ g(j) = \frac{f_j + \text{transporte estimado}}{\text{unidades atendidas}} \]
+        \item Clientes: $c_{ij}$, só os \textbf{sem conflito} em $j$.
+      \end{itemize}
+      \textbf{Busca local:} VND com N1 realocar, N2 trocar, N3 fechar, N4 abrir; o VNS perturba com até 3 aberturas/fechamentos.
+
+      \vspace{0.4em}
+      \textbf{Path-Relinking:} caminha entre as facilidades abertas de $s$ e da guia, um passo por vez.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Convergência na \texttt{I\_50}}
+  \centering
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{convergencia_pr_corrigido}
+\end{frame}
+
+\begin{frame}{Convergência em todas as instâncias}
+  \centering
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{convergencia_todas}
 \end{frame}
