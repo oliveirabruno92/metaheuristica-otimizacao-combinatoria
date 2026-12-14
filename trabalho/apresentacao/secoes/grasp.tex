@@ -4,38 +4,40 @@
 \newcommand{\fase}[1]{\tikz[baseline=(n.base)]\node[circle,fill=mDarkTeal,text=white,inner sep=0.9pt,font=\tiny\bfseries\sffamily](n){#1};}
 \begin{frame}[fragile]{Funcionamento do GRASP}
   \begin{columns}[T]
-    \begin{column}{0.53\textwidth}
-\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, mathescape, escapeinside={(*}{*)},
-                   morekeywords={enquanto,se}, keywordstyle=\bfseries, columns=fullflexible,
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}[basicstyle=\ttfamily\small, mathescape, escapeinside={(*}{*)},
+                   morekeywords={enquanto,se,retorna}, keywordstyle=\bfseries, columns=fullflexible,
                    aboveskip=0pt, belowskip=0pt]
-enquanto houver tempo:
+enquanto tempo < TEMPO_LIMITE:
   (*\fase{1}*) s $\leftarrow$ construir(RCL, $\alpha = 0{,}05$)
   (*\fase{2}*) se custo(s) > 1,05 $\times$ melhor construção:
         descarta s e recomeça
-  (*\fase{3}*) s $\leftarrow$ VND(s) + perturbação VNS
-  (*\fase{4}*) g $\leftarrow$ sorteia guia do elite (10)
-     m $\leftarrow$ PR bidirecional(s, g)
-     s $\leftarrow$ melhor(s, VND(m))
-  atualiza elite e melhor solução
+  (*\fase{3}*) s $\leftarrow$ VNS(s)  (*\textit{\footnotesize(VND + perturbação)}*)
+  (*\fase{4}*) se elite $\neq \emptyset$:
+       g $\leftarrow$ sorteia guia do elite (10)
+       m $\leftarrow$ Path-Relinking(s, g)  (*\textit{\footnotesize(+ VND)}*)
+  atualiza elite e melhor solução com s e m
+retorna melhor solução
 \end{lstlisting}
     \end{column}
-    \begin{column}{0.45\textwidth}
-      \scriptsize
-      \fase{1} \textbf{Construção:} abre facilidades sorteadas entre as de menor custo por unidade atendida e as enche com os clientes mais baratos \textbf{sem conflito}. Escolhemos candidatos com custo até $c_{\min} + \alpha (c_{\max} - c_{\min})$.
+    \begin{column}{0.44\textwidth}
+      \footnotesize
+      \vspace{-0.5em}
+      \fase{1} \textbf{Construção:} abre facilidades sorteadas entre as de menor custo por unidade atendida e as enche com os clientes mais baratos sem conflito.
 
-      \vspace{0.35em}
-      \fase{2} \textbf{Filtro:} descarta a construção 5\% pior que a melhor construção.
+      \vspace{0.2em}
+      \fase{2} \textbf{Filtro:} descarta a construção mais de 5\% pior que a melhor até agora.
 
-      \vspace{0.35em}
-      \fase{3} \textbf{Busca local:} o VND alterna realocar e trocar clientes, fechar e abrir facilidades; travou, o VNS perturba (até 3 aberturas/fechamentos) e repete.
+      \vspace{0.2em}
+      \fase{3} \textbf{Busca local:} o VND alterna realocar/trocar clientes e fechar/abrir facilidades e caso trave num ótimo local, o VNS perturba a solução e repete.
 
-      \vspace{0.35em}
-      \fase{4} \textbf{Path-Relinking:} bidirecional, truncado em \textbf{10 passos} (para rodar às instâncias grandes).
+      \vspace{0.2em}
+      \fase{4} \textbf{Path-Relinking:} truncado em 10 passos para não travar nas instâncias grandes.
     \end{column}
   \end{columns}
 \end{frame}
 
-% ---------------------------------------------------------------- 2b. ajuste, versão com gráfico (para comparar)
+% ---------------------------------------------------------------- 2. Melhorias
 \begin{frame}{Melhorias - tentativas}
   \centering
   \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{tentativas}
@@ -46,14 +48,14 @@ enquanto houver tempo:
   \includegraphics[width=\textwidth,height=0.85\textheight,keepaspectratio]{iteracoes_final}
 \end{frame}
 
-% \appendix
 
+% ---------------------------------------------------------------- 3. convergência
 \begin{frame}{Convergência: \texttt{I\_50} e \texttt{I\_1000}}
   \centering
   \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{convergencia_lado_a_lado}
 \end{frame}
 
-% ---------------------------------------------------------------- 3. resultados
+% ---------------------------------------------------------------- 4. resultados
 \begin{frame}{Resultados}
   \centering\scriptsize
   \input{tabelas/grasp_consolidado}
